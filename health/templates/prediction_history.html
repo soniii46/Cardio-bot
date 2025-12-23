@@ -1,0 +1,120 @@
+{% extends 'index.html' %}
+{% block body %}
+<style>
+    .history-action-btn {
+        padding: 10px 14px !important;
+        font-size: 0.95rem !important;
+        border-radius: 10px !important;
+        min-width: 110px;
+        font-weight: 600;
+    }
+    .history-action-btn i {
+        margin-right: 6px;
+    }
+    @media (max-width: 576px) {
+        .history-action-btn {
+            width: 100%;
+        }
+    }
+</style>
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-center mb-4">Prediction History</h2>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div class="d-flex flex-column">
+                            <p class="mb-1" style="color: #000000; font-size: 16px;"><strong>Date:</strong> {{ search_data.created }}</p>
+                            <p class="mb-1" style="color: #000000; font-size: 16px;"><strong>Accuracy:</strong> {{ search_data.prediction_accuracy|floatformat:"1" }}%</p>
+                        </div>
+                        <div class="d-flex flex-column align-items-end">
+                            <div>
+                                {% if search_data.result|stringformat:"s" == "0" %}
+                                    <span class="badge bg-success" style="font-size: 1rem;">Healthy</span>
+                                {% else %}
+                                    <span class="badge bg-danger" style="font-size: 1rem;">Unhealthy</span>
+                                {% endif %}
+                            </div>
+                            {% if main_healthy_percent is not None and main_unhealthy_percent is not None %}
+                            <div class="mt-2 d-flex gap-2 justify-content-end">
+                                <span class="badge bg-light text-success border">Healthy: {{ main_healthy_percent|floatformat:"-1" }}%</span>
+                                <span class="badge bg-light text-danger border">Unhealthy: {{ main_unhealthy_percent|floatformat:"-1" }}%</span>
+                            </div>
+                            {% endif %}
+                            <div class="mt-3 d-flex gap-2">
+                                {% if not request.user.is_staff %}
+                                <a href="{% url 'update_prediction' search_data.id %}" class="btn btn-primary history-action-btn">
+                                    <i class="fa fa-edit"></i> Update
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'delete_prediction' search_data.id %}" class="btn btn-danger history-action-btn" onclick="return confirm('Delete this prediction?');">
+                                    <i class="fa fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="color: #000000; font-size: 18px;"><strong>Input Values:</strong></p>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for key, value in main_formatted_values.items %}
+                            <li class="list-group-item" style="padding: 10px 0px;  border: none;"><strong>{{ key }}:</strong> {{ value }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="mb-3">Update History</h3>
+            {% if history %}
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Result</th>
+                                <th>Healthy %</th>
+                                <th>Unhealthy %</th>
+                                <th>Values</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in history %}
+                            <tr>
+                                <td style="white-space: nowrap;">{{ entry.created }}</td>
+                                <td style="white-space: nowrap;">
+                                    {% if entry.result|stringformat:"s" == "0" %}
+                                        <span class="badge bg-success">Healthy</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Unhealthy</span>
+                                    {% endif %}
+                                </td>
+                                <td style="white-space: nowrap;">
+                                    {% if entry.healthy_percent is not None %}{{ entry.healthy_percent|floatformat:"-1" }}%{% else %}-{% endif %}
+                                </td>
+                                <td style="white-space: nowrap;">
+                                    {% if entry.unhealthy_percent is not None %}{{ entry.unhealthy_percent|floatformat:"-1" }}%{% else %}-{% endif %}
+                                </td>
+                                <td>
+                                    <details>
+                                        <summary>Show values</summary>
+                                    <ul class="list-group list-group-flush" style="background-color: transparent;">
+                                    {% for key, value in entry.formatted_values.items %}
+                                            <li class="list-group-item" style="background-color: transparent; border: none; padding: .25rem 0;">
+                                                <strong>{{ key }}:</strong> {{ value }}
+                                            </li>
+                                    {% endfor %}
+                                    </ul>
+                                    </details>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-center">No history available for this prediction.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 

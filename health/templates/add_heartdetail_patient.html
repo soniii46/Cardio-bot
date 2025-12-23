@@ -1,0 +1,474 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block body %}
+<style>
+    /* Error message styling */
+    .alert-messages {
+        margin-bottom: 20px;
+    }
+    
+    .alert {
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 0.95em;
+        display: flex;
+        align-items: center;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .alert i {
+        margin-right: 10px;
+        font-size: 1.2em;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .heart-form-container {
+        max-width: 1100px;
+        width: 95%;
+        margin: 40px auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+        padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 36px);
+    }
+
+    .heart-form-title {
+        text-align: center;
+        font-size: clamp(1.5em, 4vw, 2em);
+        font-weight: 700;
+        color: #1A3C34;
+        margin-bottom: clamp(12px, 3vw, 18px);
+        letter-spacing: 1px;
+    }
+
+    .heart-form-subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: clamp(20px, 4vw, 30px);
+        font-size: clamp(0.9em, 2.5vw, 1.1em);
+        padding: 0 10px;
+    }
+
+    .form-section {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: clamp(16px, 4vw, 24px);
+        margin-bottom: clamp(16px, 4vw, 24px);
+    }
+
+    .section-title {
+        color: #00C4B4;
+        font-size: clamp(1em, 3vw, 1.2em);
+        font-weight: 600;
+        margin-bottom: clamp(16px, 3vw, 20px);
+        border-bottom: 2px solid #e0f7f6;
+        padding-bottom: clamp(8px, 2vw, 10px);
+    }
+
+    .heart-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: clamp(16px, 3vw, 24px) clamp(12px, 2vw, 18px);
+    }
+
+    .form-section:nth-child(5) .heart-form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    }
+
+    @media (max-width: 768px) {
+        .form-section:nth-child(5) .heart-form-group {
+            grid-column: 1 / -1 !important;
+        }
+        
+        .heart-form-group input,
+        .heart-form-group select {
+            font-size: 16px; /* Prevents zoom on mobile */
+        }
+    }
+
+    .heart-form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .heart-form-group label {
+        font-weight: 600;
+        color: #1A3C34;
+        margin-bottom: clamp(6px, 1.5vw, 8px);
+        font-size: clamp(0.9em, 2.5vw, 1em);
+    }
+
+    .heart-form-group input,
+    .heart-form-group select {
+        border-radius: 10px;
+        border: 1.5px solid #e0e0e0;
+        padding: clamp(10px, 2vw, 12px);
+        font-size: clamp(0.9em, 2.5vw, 1em);
+        color: #1A3C34;
+        background: white;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .heart-form-group small {
+        color: #666;
+        font-size: clamp(0.8em, 2vw, 0.9em);
+        margin-top: clamp(3px, 1vw, 4px);
+    }
+
+    .heart-form-submit {
+        display: flex;
+        justify-content: center;
+        margin-top: clamp(24px, 5vw, 30px);
+    }
+
+    .heart-form-btn {
+        background: linear-gradient(90deg, #00C4B4, #1A3C34);
+        color: white;
+        border: none;
+        padding: clamp(12px, 3vw, 15px) clamp(30px, 5vw, 40px);
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: clamp(1em, 2.5vw, 1.1em);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(.4, 2, .6, 1);
+        letter-spacing: 1px;
+        width: min(100%, 300px);
+    }
+
+    .heart-form-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,196,180,0.2);
+    }
+
+    @media (max-width: 480px) {
+        .heart-form-container {
+            margin: 20px auto;
+            border-radius: 15px;
+        }
+
+        .form-section {
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .heart-form-grid {
+            gap: 16px 12px;
+        }
+    }
+
+    /* Add smooth scrolling for better mobile experience */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Improve touch targets on mobile */
+    @media (hover: none) {
+        .heart-form-btn {
+            padding: 16px 40px;
+        }
+        
+        .heart-form-group input,
+        .heart-form-group select {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="heart-form-container">
+    <div class="heart-form-title">Heart Health Assessment</div>
+    <div class="heart-form-subtitle">Please fill out this form to help us assess your heart health risk factors</div>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+      {% if messages %}
+  <div class="alert-messages">
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}{{ message.tags }}{% else %}alert-error{% endif %}"
+           {% if 'error' in message.tags|default:'' %}
+             style="background-color:#f8d7da; color:#721c24; border:1px solid #f5c6cb;"
+           {% endif %}
+      >
+        {% if 'error' in message.tags %}
+          <i class="fas fa-exclamation-circle"></i>
+        {% endif %}
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+        
+        <!-- Debug: Show message tags -->
+        {% if debug %}
+        <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-left: 4px solid #999;">
+            <strong>Debug Info:</strong>
+            <pre>Messages: {{ messages|default:"No messages" }}</pre>
+        </div>
+        {% endif %}
+
+        <!-- Personal Information -->
+        <div class="form-section">
+            <div class="section-title">Personal Information</div>
+            <div class="heart-form-grid">
+                <div class="heart-form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" value="{{ initial.full_name|default:patient_name }}" required disabled>
+                </div>
+                <div class="heart-form-group">
+                    <label>Age</label>
+                   <input type="number" value="{{ initial.age|default:patient_age }}" min="1" max="120" disabled>
+                    <input type="hidden" name="age" value="{{ initial.age|default:patient_age }}">
+
+                </div>
+                <div class="heart-form-group">
+                    <label>Sex</label>
+                    <select name="sex" required>
+                        <option value="">Select gender</option>
+                        <option value="1" {% if initial.sex == 1 or initial.sex == "1" %}selected{% endif %}>Male</option>
+                        <option value="0" {% if initial.sex == 0 or initial.sex == "0" %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Physical Measurements -->
+        <div class="form-section">
+            <div class="section-title">Physical Measurements</div>
+            <div class="heart-form-grid">
+                <div class="heart-form-group">
+                    <label>Height (cm)</label>
+                    <input type="number" name="height" value="{{ initial.height }}" min="100" max="250" step="1" required>
+                    <small>Your height in centimeters</small>
+                </div>
+                <div class="heart-form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" name="weight" value="{{ initial.weight }}" min="30" max="300" step="1" required>
+                    <small>Your weight in kilograms</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health History -->
+        <div class="form-section">
+            <div class="section-title">Health History</div>
+            <div class="heart-form-grid">
+                <div class="heart-form-group">
+                    <label>Do you smoke?</label>
+                    <select name="smoking" id="smoking" required onchange="handleSmokingChange()">
+                        <option value="">Select option</option>
+                        <option value="1" {% if initial.smoking == 1 or initial.smoking == "1" %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if initial.smoking == 0 or initial.smoking == "0" %}selected{% endif %}>No</option>
+                    </select>
+                </div>
+                <div class="heart-form-group">
+                    <label>How long have you been smoking?</label>
+                    <input type="number" name="time_of_smoking" id="time_of_smoking" value="{{ initial.time_of_smoking }}" min="0" step="1" required>
+                    <small>In years</small>
+                </div>
+                <div class="heart-form-group">
+                    <label>How often do you smoke in a day?</label>
+                    <input type="number" name="frequency_of_smoking" id="frequency_of_smoking" value="{{ initial.frequency_of_smoking }}" min="0" step="1" required>
+                    <small>In cigarettes</small>
+                </div>
+                <div class="heart-form-group">
+                    <label>Do you have high blood pressure?</label>
+                    <select name="hypertension" required>
+                        <option value="">Select option</option>
+                        <option value="1" {% if initial.hypertension == 1 or initial.hypertension == "1" %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if initial.hypertension == 0 or initial.hypertension == "0" %}selected{% endif %}>No</option>
+                        <option value="2" {% if initial.hypertension == 2 or initial.hypertension == "2" %}selected{% endif %}>Not sure</option>
+                    </select>
+                </div>
+                <div class="heart-form-group">
+                    <label>Do you have diabetes?</label>
+                    <select name="diabetes" required>
+                        <option value="">Select option</option>
+                        <option value="1" {% if initial.diabetes == 1 or initial.diabetes == "1" %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if initial.diabetes == 0 or initial.diabetes == "0" %}selected{% endif %}>No</option>
+                        <option value="2" {% if initial.diabetes == 2 or initial.diabetes == "2" %}selected{% endif %}>Not sure</option>
+                    </select>
+                </div>
+                <div class="heart-form-group">
+                    <label>Do you have high cholesterol?</label>
+                    <select name="high_cholesterol" required>
+                        <option value="">Select option</option>
+                        <option value="1" {% if initial.high_cholesterol == 1 or initial.high_cholesterol == "1" %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if initial.high_cholesterol == 0 or initial.high_cholesterol == "0" %}selected{% endif %}>No</option>
+                        <option value="2" {% if initial.high_cholesterol == 2 or initial.high_cholesterol == "2" %}selected{% endif %}>Not sure</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family History -->
+        <div class="form-section">
+            <div class="section-title">Family History</div>
+            <div class="heart-form-grid">
+                <div class="heart-form-group">
+                    <label>Has any close family member had heart disease?</label>
+                    <select name="family_history" required>
+                        <option value="">Select option</option>
+                        <option value="1" {% if initial.family_history == 1 or initial.family_history == "1" %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if initial.family_history == 0 or initial.family_history == "0" %}selected{% endif %}>No</option>
+                        <option value="2" {% if initial.family_history == 2 or initial.family_history == "2" %}selected{% endif %}>Not sure</option>
+                    </select>
+                    <small>Parents, siblings, or grandparents</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms -->
+        <div class="form-section">
+            <div class="section-title">Current Symptoms</div>
+            <div class="heart-form-grid" style="grid-template-columns: 1fr 1fr;">
+                <!-- Chest Pain Pair -->
+                <div class="heart-form-group" style="grid-column: 1;">
+                    <label>Have you experienced chest pain or discomfort recently?</label>
+                    <select name="chest_pain" id="chest_pain" required onchange="handleChestPainChange()">
+                        <option value="">Select frequency</option>
+                        <option value="0" {% if initial.chest_pain == 0 or initial.chest_pain == "0" %}selected{% endif %}>Never</option>
+                        <option value="1" {% if initial.chest_pain == 1 or initial.chest_pain == "1" %}selected{% endif %}>Rarely</option>
+                        <option value="2" {% if initial.chest_pain == 2 or initial.chest_pain == "2" %}selected{% endif %}>Sometimes</option>
+                        <option value="3" {% if initial.chest_pain == 3 or initial.chest_pain == "3" %}selected{% endif %}>Often</option>
+                    </select>
+                </div>
+                <div class="heart-form-group" style="grid-column: 2;">
+                    <label>What was the severity of the chest pain?</label>
+                    <select name="chest_pain_severity" id="chest_pain_severity" required>
+                        <option value="">Select severity</option>
+                        <option value="0" {% if initial.chest_pain_severity == 0 or initial.chest_pain_severity == "0" %}selected{% endif %}>Mild</option>
+                        <option value="1" {% if initial.chest_pain_severity == 1 or initial.chest_pain_severity == "1" %}selected{% endif %}>Low-Moderate</option>
+                        <option value="2" {% if initial.chest_pain_severity == 2 or initial.chest_pain_severity == "2" %}selected{% endif %}>Moderate</option>
+                        <option value="3" {% if initial.chest_pain_severity == 3 or initial.chest_pain_severity == "3" %}selected{% endif %}>High-Moderate</option>
+                        <option value="4" {% if initial.chest_pain_severity == 4 or initial.chest_pain_severity == "4" %}selected{% endif %}>Severe</option>
+                    </select>
+                </div>
+                <!-- Shortness of Breath Pair -->
+                <div class="heart-form-group" style="grid-column: 1;">
+                    <label>Do you feel short of breath during light activity?</label>
+                    <select name="shortness_of_breath"id="shortness_of_breath" onchange="handleShortnessOfBreathChange()">
+                        <option value="">Select frequency</option>
+                        <option value="0" {% if initial.shortness_of_breath == 0 or initial.shortness_of_breath == "0" %}selected{% endif %}>Never</option>
+                        <option value="1" {% if initial.shortness_of_breath == 1 or initial.shortness_of_breath == "1" %}selected{% endif %}>Rarely</option>
+                        <option value="2" {% if initial.shortness_of_breath == 2 or initial.shortness_of_breath == "2" %}selected{% endif %}>Sometimes</option>
+                        <option value="3" {% if initial.shortness_of_breath == 3 or initial.shortness_of_breath == "3" %}selected{% endif %}>Often</option>
+                    </select>
+                    <small>Like walking or climbing stairs</small>
+                </div>
+                <div class="heart-form-group" style="grid-column: 2;">
+                    <label>How long do you feel short of breath?</label>
+                    <select name="shortness_of_breath_duration" id="shortness_of_breath_duration" required>
+                        <option value="">Select minutes</option>
+                        <option value="0" {% if initial.shortness_of_breath_duration == 0 or initial.shortness_of_breath_duration == "0" %}selected{% endif %}>0 minute</option>
+                        <option value="1" {% if initial.shortness_of_breath_duration == 1 or initial.shortness_of_breath_duration == "1" %}selected{% endif %}>1-5 minutes</option>
+                        <option value="2" {% if initial.shortness_of_breath_duration == 2 or initial.shortness_of_breath_duration == "2" %}selected{% endif %}>6-15 minutes</option>
+                        <option value="3" {% if initial.shortness_of_breath_duration == 3 or initial.shortness_of_breath_duration == "3" %}selected{% endif %}>16-30 minutes</option>
+                        <option value="4" {% if initial.shortness_of_breath_duration == 4 or initial.shortness_of_breath_duration == "4" %}selected{% endif %}>31-60 minutes</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lifestyle -->
+        <div class="form-section">
+            <div class="section-title">Lifestyle Habits</div>
+            <div class="heart-form-grid">
+                <div class="heart-form-group">
+                    <label>How often do you exercise?</label>
+                    <select name="physical_activity" required>
+                        <option value="">Select frequency</option>
+                        <option value="0" {% if initial.physical_activity == 0 or initial.physical_activity == "0" %}selected{% endif %}>Never</option>
+                        <option value="1" {% if initial.physical_activity == 1 or initial.physical_activity == "1" %}selected{% endif %}>Rarely (1-2 times/month)</option>
+                        <option value="2" {% if initial.physical_activity == 2 or initial.physical_activity == "2" %}selected{% endif %}>Sometimes (1-2 times/week)</option>
+                        <option value="3" {% if initial.physical_activity == 3 or initial.physical_activity == "3" %}selected{% endif %}>Regularly (3+ times/week)</option>
+                    </select>
+                </div>
+                <div class="heart-form-group">
+                    <label>How often do you eat fried or fatty foods?</label>
+                    <select name="diet_habits" required>
+                        <option value="">Select frequency</option>
+                        <option value="0" {% if initial.diet_habits == 0 or initial.diet_habits == "0" %}selected{% endif %}>Rarely (less than weekly)</option>
+                        <option value="1" {% if initial.diet_habits == 1 or initial.diet_habits == "1" %}selected{% endif %}>Sometimes (1-2 times/week)</option>
+                        <option value="2" {% if initial.diet_habits == 2 or initial.diet_habits == "2" %}selected{% endif %}>Often (3-5 times/week)</option>
+                        <option value="3" {% if initial.diet_habits == 3 or initial.diet_habits == "3" %}selected{% endif %}>Very Often (daily)</option>
+                    </select>
+                </div>
+                <div class="heart-form-group">
+                    <label>How often do you feel stressed?</label>
+                    <select name="stress_level" required>
+                        <option value="">Select frequency</option>
+                        <option value="0" {% if initial.stress_level == 0 or initial.stress_level == "0" %}selected{% endif %}>Rarely (less than weekly)</option>
+                        <option value="1" {% if initial.stress_level == 1 or initial.stress_level == "1" %}selected{% endif %}>Sometimes (1-2 times/week)</option>
+                        <option value="2" {% if initial.stress_level == 2 or initial.stress_level == "2" %}selected{% endif %}>Often (3-5 times/week)</option>
+                        <option value="3" {% if initial.stress_level == 3 or initial.stress_level == "3" %}selected{% endif %}>Very Often (daily)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="heart-form-submit">
+            <button type="submit" class="heart-form-btn">{% if is_update %}Update Health Assessment{% else %}Submit Health Assessment{% endif %}</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function handleSmokingChange() {
+    const smokingSelect = document.getElementById('smoking');
+    const timeOfSmoking = document.getElementById('time_of_smoking');
+    const frequencyOfSmoking = document.getElementById('frequency_of_smoking');
+    
+    if (smokingSelect.value === '0') {  // If "No" is selected
+        timeOfSmoking.value = '0';
+        frequencyOfSmoking.value = '0';
+        timeOfSmoking.disabled = true;
+        frequencyOfSmoking.disabled = true;
+    } else {  // If "Yes" is selected or no option selected
+        timeOfSmoking.disabled = false;
+        frequencyOfSmoking.disabled = false;
+    }
+}
+
+function handleChestPainChange() {
+    const chestPainSelect = document.getElementById('chest_pain');
+    const chestPainSeverity = document.getElementById('chest_pain_severity');
+
+    if (chestPainSelect.value === '0') {  // "Never" selected
+        chestPainSeverity.value = '';
+        chestPainSeverity.disabled = true;
+        chestPainSeverity.removeAttribute('required');
+    } else {
+        chestPainSeverity.disabled = false;
+        chestPainSeverity.setAttribute('required', 'required');
+    }
+}
+
+function handleShortnessOfBreathChange() {
+    const sobSelect = document.getElementById('shortness_of_breath');
+    const sobDuration = document.getElementById('shortness_of_breath_duration');
+
+    if (sobSelect.value === '0') {  // "Never" selected
+        sobDuration.value = '';
+        sobDuration.disabled = true;
+        sobDuration.removeAttribute('required');
+    } else {
+        sobDuration.disabled = false;
+        sobDuration.setAttribute('required', 'required');
+    }
+}
+
+// Call on page load to set initial state
+document.addEventListener('DOMContentLoaded', handleSmokingChange);
+</script>
+{% endblock %}

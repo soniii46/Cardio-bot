@@ -1,0 +1,132 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block body %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Update Prediction</h4>
+                    <a href="{% url 'view_prediction_history' search_id %}" class="btn btn-outline-light btn-sm">Back to History</a>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Patient Name</label>
+                                <input type="text" class="form-control" name="patient_name" value="{{ patient_name }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Patient Contact</label>
+                                <input type="text" class="form-control" name="patient_contact" value="{{ patient_contact }}">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Age</label>
+                                <input type="number" step="1" min="1" max="120" class="form-control" name="age" value="{{ initial.age }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Sex</label>
+                                <select class="form-select" name="sex">
+                                    <option value="">Select gender</option>
+                                    <option value="1" {% if initial.sex == 1.0 or initial.sex == 1 %}selected{% endif %}>Male</option>
+                                    <option value="0" {% if initial.sex == 0.0 or initial.sex == 0 %}selected{% endif %}>Female</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Chest Pain Type</label>
+                                <select class="form-select" name="cp">
+                                    <option value="">Select type</option>
+                                    <option value="1" {% if initial.cp == 1.0 or initial.cp == 1 %}selected{% endif %}>Typical angina</option>
+                                    <option value="2" {% if initial.cp == 2.0 or initial.cp == 2 %}selected{% endif %}>Atypical angina</option>
+                                    <option value="3" {% if initial.cp == 3.0 or initial.cp == 3 %}selected{% endif %}>Non-anginal pain</option>
+                                    <option value="4" {% if initial.cp == 4.0 or initial.cp == 4 %}selected{% endif %}>Asymptomatic</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Resting Blood Pressure (trestbps)</label>
+                                <input type="number" step="1" min="80" max="220" class="form-control" name="trestbps" value="{{ initial.trestbps }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Cholesterol (chol)</label>
+                                <input type="number" step="1" min="80" max="700" class="form-control" name="chol" value="{{ initial.chol }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Fasting Blood Sugar (fbs)</label>
+                                <select class="form-select" name="fbs">
+                                    <option value="">Select option</option>
+                                    <option value="1" {% if initial.fbs == 1.0 or initial.fbs == 1 %}selected{% endif %}>Greater than 120 mg/dl</option>
+                                    <option value="0" {% if initial.fbs == 0.0 or initial.fbs == 0 %}selected{% endif %}>Less than or equal to 120 mg/dl</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Resting ECG (restecg)</label>
+                                <select class="form-select" name="restecg">
+                                    <option value="">Select result</option>
+                                    <option value="0" {% if initial.restecg == 0.0 or initial.restecg == 0 %}selected{% endif %}>Normal</option>
+                                    <option value="1" {% if initial.restecg == 1.0 or initial.restecg == 1 %}selected{% endif %}>ST-T wave abnormality</option>
+                                    <option value="2" {% if initial.restecg == 2.0 or initial.restecg == 2 %}selected{% endif %}>Left ventricular hypertrophy</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Max Heart Rate (thalach)</label>
+                                <input type="number" step="1" min="60" max="250" class="form-control" name="thalach" value="{{ initial.thalach }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Exercise Induced Angina (exang)</label>
+                                <select class="form-select" name="exang">
+                                    <option value="">Select option</option>
+                                    <option value="1" {% if initial.exang == 1.0 or initial.exang == 1 %}selected{% endif %}>Yes</option>
+                                    <option value="0" {% if initial.exang == 0.0 or initial.exang == 0 %}selected{% endif %}>No</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">ST Depression (oldpeak)</label>
+                                <input type="number" step="0.1" min="0" max="10" class="form-control" name="oldpeak" value="{{ initial.oldpeak }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Slope</label>
+                                <select class="form-select" name="slope">
+                                    <option value="">Select type</option>
+                                    <option value="1" {% if initial.slope == 1.0 or initial.slope == 1 %}selected{% endif %}>Upsloping</option>
+                                    <option value="2" {% if initial.slope == 2.0 or initial.slope == 2 %}selected{% endif %}>Flat</option>
+                                    <option value="3" {% if initial.slope == 3.0 or initial.slope == 3 %}selected{% endif %}>Downsloping</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Number of Vessels (ca)</label>
+                                <select class="form-select" name="ca">
+                                    <option value="">Select number</option>
+                                    <option value="0" {% if initial.ca == 0.0 or initial.ca == 0 %}selected{% endif %}>0</option>
+                                    <option value="1" {% if initial.ca == 1.0 or initial.ca == 1 %}selected{% endif %}>1</option>
+                                    <option value="2" {% if initial.ca == 2.0 or initial.ca == 2 %}selected{% endif %}>2</option>
+                                    <option value="3" {% if initial.ca == 3.0 or initial.ca == 3 %}selected{% endif %}>3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Thalassemia (thal)</label>
+                                <select class="form-select" name="thal">
+                                    <option value="">Select type</option>
+                                    <option value="1" {% if initial.thal == 1.0 or initial.thal == 1 %}selected{% endif %}>Fixed defect</option>
+                                    <option value="2" {% if initial.thal == 2.0 or initial.thal == 2 %}selected{% endif %}>Normal</option>
+                                    <option value="3" {% if initial.thal == 3.0 or initial.thal == 3 %}selected{% endif %}>Reversible defect</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex justify-content-between">
+                            <a href="{% url 'view_prediction_history' search_id %}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success">Update Prediction</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
